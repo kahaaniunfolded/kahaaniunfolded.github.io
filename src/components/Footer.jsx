@@ -57,7 +57,6 @@ export function Footer() {
                 Instagram
               </a>
               <a href="#" className={linkClass}>YouTube</a>
-              <a href="#" className={linkClass}>WhatsApp / Telegram</a>
             </div>
           </div>
         </div>
