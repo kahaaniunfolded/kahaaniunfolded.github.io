@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* The darkness -> light arc, painted as one long page gradient:
+     cosmic indigo at the hero, a golden dawn near the footer, then quiet dark again. */
+  --page-arc: linear-gradient(
+    180deg,
+    #0b0a1f 0%,
+    #0b0a1f 7%,
+    #0e0b26 18%,
+    #13102f 30%,
+    #181241 42%,
+    #1e1644 52%,
+    #2b1c46 61%,
+    #46293c 70%,
+    #7a4720 78%,
+    #b26c22 84%,
+    #e2a537 89%,
+    #e7b23c 91.5%,
+    #9a6a24 94%,
+    #1c1430 97%,
+    #0b0a1f 100%
+  );
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0b0a1f;
+}
+
+::selection {
+  background: rgba(247, 122, 30, 0.35);
+  color: #fff3dc;
+}
+
+/* Visible keyboard focus for every interactive element. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #ffd98a;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---- Signature-moment keyframes (ported from the design) ---- */
+@keyframes kflicker {
+  0%,
+  100% {
+    transform: scale(1) translateY(0);
+    filter: drop-shadow(0 0 14px #f47a1e) drop-shadow(0 0 26px rgba(231, 178, 60, 0.7));
+  }
+  25% {
+    transform: scale(1.06, 0.96) translateY(-1px);
+    filter: drop-shadow(0 0 18px #f9a23c) drop-shadow(0 0 34px rgba(231, 178, 60, 0.85));
+  }
+  50% {
+    transform: scale(0.97, 1.05) translateY(0.5px);
+    filter: drop-shadow(0 0 12px #f47a1e) drop-shadow(0 0 22px rgba(231, 178, 60, 0.6));
+  }
+  75% {
+    transform: scale(1.03, 0.98) translateY(-0.5px);
+    filter: drop-shadow(0 0 16px #f9a23c) drop-shadow(0 0 30px rgba(231, 178, 60, 0.8));
+  }
+}
+
+@keyframes kbob {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 1;
+  }
+}
+
+@keyframes kbreathe {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes kkenburns {
+  0% {
+    /* Start already covering the full viewport (object-fit: cover at scale 1),
+       then zoom in further from there. */
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes kdrift {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(2.5%, -2%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* ---- Reduced-motion: keep a calm, static version ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
